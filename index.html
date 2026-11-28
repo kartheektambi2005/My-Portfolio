@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tambi Kartheek | Software Engineer & Frontend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Tambi Kartheek, an entry-level software and frontend developer in Hyderabad. React, TypeScript and Python projects, skills and contact."
+    />
+    <meta name="author" content="Tambi Kartheek" />
+    <meta name="theme-color" content="#0b0b12" />
+    <link rel="canonical" href="https://kartheek-personal-portfolio.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tambi Kartheek" />
+    <meta property="og:title" content="Tambi Kartheek | Software Engineer & Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Entry-level software and frontend developer in Hyderabad. React, TypeScript and Python projects, skills and contact."
+    />
+    <meta property="og:url" content="https://kartheek-personal-portfolio.netlify.app/" />
+    <meta property="og:image" content="https://kartheek-personal-portfolio.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tambi Kartheek, software and frontend developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tambi Kartheek | Software Engineer & Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Entry-level software and frontend developer in Hyderabad. React, TypeScript and Python projects, skills and contact."
+    />
+    <meta name="twitter:image" content="https://kartheek-personal-portfolio.netlify.app/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="/images/profile-360.webp 360w, /images/profile-640.webp 640w"
+      imagesizes="(min-width: 768px) 160px, 112px"
+      fetchpriority="high"
+    />
+    <script src="/theme-init.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tambi Kartheek",
+        "alternateName": "Kartheek Tambi",
+        "url": "https://kartheek-personal-portfolio.netlify.app/",
+        "image": "https://kartheek-personal-portfolio.netlify.app/images/profile-640.webp",
+        "jobTitle": "Software Engineer",
+        "description": "Entry-level software and frontend developer building accessible web apps with React and TypeScript.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "NBKR Institute of Science and Technology"
+        },
+        "knowsAbout": ["React", "TypeScript", "JavaScript", "HTML5", "CSS3", "Python", "FastAPI", "MySQL"],
+        "sameAs": ["https://github.com/kartheektambi2005", "https://www.linkedin.com/in/kartheektambi/"]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Netlify detects this static copy at deploy time; the React form posts to it. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

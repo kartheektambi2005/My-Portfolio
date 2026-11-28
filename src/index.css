@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Dark is the default; light overrides below. One accent color, two shades tuned for AA contrast. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b12;
+  --bg-soft: #12121c;
+  --text: #ededf5;
+  --muted: #a6a6bd;
+  --accent: #8b7cff;
+  --accent-contrast: #0b0b12;
+  --glass: rgb(255 255 255 / 0.05);
+  --border: rgb(255 255 255 / 0.1);
+  --glow: rgb(139 124 255 / 0.35);
+  --danger: #ff8f8f;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f6fb;
+  --bg-soft: #ecebf5;
+  --text: #14141f;
+  --muted: #4b4b63;
+  --accent: #5b3fd9;
+  --accent-contrast: #ffffff;
+  --glass: rgb(255 255 255 / 0.7);
+  --border: rgb(20 20 31 / 0.12);
+  --glow: rgb(91 63 217 / 0.25);
+  --danger: #b42318;
+}
+
+@theme {
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-glass: var(--glass);
+  --color-line: var(--border);
+  --color-danger: var(--danger);
+
+  --text-display: clamp(2.5rem, 7vw + 0.5rem, 5.5rem);
+  --text-title: clamp(1.875rem, 3.5vw + 0.5rem, 3rem);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Visible focus for everything keyboard-reachable */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis recommended rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .section {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding: 6rem 1rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+/* Hero background: transform-only animation, no blur filters, so it stays cheap */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  background: radial-gradient(circle at center, var(--glow), transparent 65%);
+}
+.hero-blob-a {
+  top: -14rem;
+  left: -12rem;
+  width: 44rem;
+  height: 44rem;
+  animation: drift-a 24s ease-in-out infinite alternate;
+}
+.hero-blob-b {
+  right: -10rem;
+  bottom: -8rem;
+  width: 38rem;
+  height: 38rem;
+  opacity: 0.7;
+  animation: drift-b 28s ease-in-out infinite alternate;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  opacity: 0.6;
+}
+@keyframes drift-a {
+  to {
+    transform: translate3d(8rem, 5rem, 0) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-7rem, -4rem, 0) scale(1.1);
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Sections stop below the fixed header when reached through an anchor link */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Quote marquee: two identical halves, so moving by -50% loops seamlessly */
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-blob {
+    animation: none;
+  }
+}
+
+/* Project detail dialog */
+.project-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(4px);
+}
+.project-dialog[open] {
+  animation: dialog-in 0.25s ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}

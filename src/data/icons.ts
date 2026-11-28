@@ -1,0 +1,55 @@
+import type { IconType } from 'react-icons'
+import { LuAccessibility, LuPlug, LuSparkles } from 'react-icons/lu'
+import {
+  SiBootstrap,
+  SiClaude,
+  SiCss,
+  SiCssmodules,
+  SiDocker,
+  SiFastapi,
+  SiGit,
+  SiGithub,
+  SiGithubpages,
+  SiHtml5,
+  SiJavascript,
+  SiMysql,
+  SiNetlify,
+  SiNpm,
+  SiPython,
+  SiReact,
+  SiReactrouter,
+  SiTypescript,
+  SiVercel,
+  SiVite,
+  SiVitest,
+} from 'react-icons/si'
+
+// Skill data refers to icons by key, so adding a skill never touches a component.
+export const icons = {
+  accessibility: LuAccessibility,
+  bootstrap: SiBootstrap,
+  claude: SiClaude,
+  css: SiCss,
+  cssmodules: SiCssmodules,
+  docker: SiDocker,
+  fastapi: SiFastapi,
+  git: SiGit,
+  github: SiGithub,
+  githubpages: SiGithubpages,
+  html: SiHtml5,
+  javascript: SiJavascript,
+  mysql: SiMysql,
+  netlify: SiNetlify,
+  npm: SiNpm,
+  python: SiPython,
+  react: SiReact,
+  reactrouter: SiReactrouter,
+  rest: LuPlug,
+  typescript: SiTypescript,
+  vercel: SiVercel,
+  vite: SiVite,
+  vitest: SiVitest,
+  workflow: LuSparkles,
+} satisfies Record<string, IconType>
+
+export type IconKey = keyof typeof icons
